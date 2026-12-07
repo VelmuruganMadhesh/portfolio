@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 255 255 255; --section: 245 248 252; --text: 23 37 54; --muted: 84 99 118;
+  --brand: 18 52 90; --accent: 37 99 235; --line: 221 229 240; --card: 255 255 255;
+}
+.dark {
+  --bg: 10 18 30; --section: 14 25 40; --text: 232 238 246; --muted: 152 166 184;
+  --brand: 37 99 235; --accent: 96 165 250; --line: 34 50 72; --card: 17 30 48;
+}
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { @apply bg-bg font-sans text-ink antialiased; }
+:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
