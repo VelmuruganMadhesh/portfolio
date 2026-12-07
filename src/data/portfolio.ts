@@ -16,31 +16,31 @@ export const profile = {
 }
 
 export const contact = {
-  email: 'your.email@example.com', // placeholder: replace
-  linkedin: '', // e.g. https://www.linkedin.com/in/<your-handle>
-  github: '', // e.g. https://github.com/<your-handle>
-  location: 'Chennai, Tamil Nadu, India',
+  email: 'velukavitha005@gmail.com', 
+  linkedin: 'https://www.linkedin.com/in/velmurugan-madhesh-a999262a0/', 
+  github: 'https://github.com/VelmuruganMadhesh', 
+  location: 'Salem, Tamil Nadu, India',
 }
 
-export const resumePath: string = import.meta.env.VITE_RESUME_PATH || '/resume.pdf'
+export const resumePath: string = import.meta.env.VITE_RESUME_PATH || '/Resume_Velmurugan_Madhesh.pdf'
 export const formEndpoint: string = import.meta.env.VITE_FORM_ENDPOINT || ''
 
 export const navItems = ['About', 'Skills', 'Experience', 'Projects', 'Education', 'Resume', 'Contact']
 
 export const skillGroups = [
-  { title: 'Programming', items: ['C#', 'JavaScript', 'Python'] },
+  { title: 'Programming', items: ['C#', 'JavaScript'] },
   { title: 'Frontend', items: ['React.js', 'HTML5', 'CSS3', 'Tailwind CSS'] },
-  { title: 'Backend', items: ['.NET Framework', 'ASP.NET Core', 'REST APIs', 'Node.js', 'FastAPI'] },
+  { title: 'Backend', items: ['.NET Framework', 'ASP.NET Core', 'REST APIs', 'Node.js'] },
   { title: 'Desktop Development', items: ['WPF', 'XAML', 'Windows Desktop Applications'] },
   { title: 'Database', items: ['MongoDB', 'MySQL'] },
-  { title: 'Tools and Technologies', items: ['Visual Studio', 'Git and GitHub', 'OpenCV', 'ONNX Runtime'] },
+  { title: 'Tools and Technologies', items: ['Visual Studio', 'Git and GitHub'] },
 ]
 
 export const roles = [
   {
     title: 'Software Developer',
     company: 'Aroopa Technologies Private Limited',
-    period: 'September 2026 – Present',
+    period: 'September 2026 – December 2026',
     points: [
       'Developing PTLabel desktop image and video annotation software.',
       'Working with C#, WPF, XAML and .NET Framework.',
@@ -53,7 +53,7 @@ export const roles = [
   {
     title: 'Software Developer Intern',
     company: 'Aroopa Technologies Private Limited',
-    period: 'March 2026 – August 2026',
+    period: 'March 2025 – August 2026',
     points: [
       'Supported desktop application development.',
       'Worked with C#, WPF, XAML and .NET Framework.',
