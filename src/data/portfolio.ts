@@ -28,12 +28,12 @@ export const formEndpoint: string = import.meta.env.VITE_FORM_ENDPOINT || ''
 export const navItems = ['About', 'Skills', 'Experience', 'Projects', 'Education', 'Resume', 'Contact']
 
 export const skillGroups = [
-  { title: 'Programming', items: ['C#', 'JavaScript'] },
-  { title: 'Frontend', items: ['React.js', 'HTML5', 'CSS3', 'Tailwind CSS'] },
+  { title: 'Programming', items: ['C#', 'JavaScript', 'Python'] },
+  { title: 'Frontend', items: ['React.js', 'Angular', 'HTML5', 'CSS3', 'Tailwind CSS'] },
   { title: 'Backend', items: ['.NET Framework', 'ASP.NET Core', 'REST APIs', 'Node.js'] },
   { title: 'Desktop Development', items: ['WPF', 'XAML', 'Windows Desktop Applications'] },
   { title: 'Database', items: ['MongoDB', 'MySQL'] },
-  { title: 'Tools and Technologies', items: ['Visual Studio', 'Git and GitHub'] },
+  { title: 'Tools and Technologies', items: ['Visual Studio', 'Git and GitHub', 'OpenCV', 'ONNX Runtime', 'OpenAI Whisper', 'Hugging Face'] },
 ]
 
 export const roles = [
@@ -68,6 +68,7 @@ export interface Project {
   tech: string[]
   github: string
   demo: string
+  highlights?: string[]
 }
 
 export const projects: Project[] = [
@@ -76,6 +77,7 @@ export const projects: Project[] = [
     description:
       'A desktop application designed for image and video annotation, including bounding-box operations, label management, video-frame handling and assisted auto-labeling.',
     tech: ['C#', 'WPF', 'XAML', '.NET Framework', 'OpenCV', 'ONNX Runtime'],
+    highlights: ['Bounding-box operations and label management', 'Video-frame handling and annotation workflows', 'OpenCV and ONNX object-detection integration'],
     github: '',
     demo: '',
   },
@@ -84,6 +86,14 @@ export const projects: Project[] = [
     description:
       'A multilingual voice-based banking support assistant supporting Tamil and Hindi. It uses speech recognition, language-model processing and text-to-speech to improve accessibility.',
     tech: ['Python', 'Whisper ASR', 'Hugging Face', 'LangChain', 'FastAPI', 'React', 'MongoDB', 'gTTS'],
+    highlights: ['Tamil and Hindi voice support', 'Speech recognition and language-model processing', 'Text-to-speech output'],
+    github: '',
+    demo: '',
+  },
+  {
+    title: 'Medicompli Translation Module',
+    description: 'Translation module for Medicompli.',
+    tech: [],
     github: '',
     demo: '',
   },
@@ -111,3 +121,5 @@ export const education = [
     score: '72.17%',
   },
 ]
+
+

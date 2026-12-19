@@ -3,18 +3,15 @@ import { Section } from './ui'
 
 export default function Experience() {
   return (
-    <Section id="experience" title="Professional experience" alt>
-      <ol className="relative ml-2 space-y-10 border-l-2 border-line pl-8">
-        {roles.map((r) => (
-          <li key={r.title} className="relative">
-            <span className="absolute -left-[41px] top-1.5 h-4 w-4 rounded-full border-2 border-accent bg-bg" />
-            <h3 className="text-xl font-bold text-ink">{r.title}</h3>
-            <p className="mt-1 text-sm text-muted">{r.company} · {r.period}</p>
-            <ul className="mt-4 list-disc space-y-1.5 pl-5 text-ink marker:text-accent">
-              {r.points.map((p) => <li key={p}>{p}</li>)}
-            </ul>
-          </li>
-        ))}
+    <Section id="experience" title="Professional experience">
+      <ol className="timeline">
+        {roles.map((r, i) => <li key={r.title} data-reveal>
+          <div className="timeline-date"><span className="index-square" /> {r.period}</div>
+          <div className="timeline-content"><p className="eyebrow">{r.company}</p><h3>{r.title}</h3>
+            <ul>{r.points.map((p) => <li key={p}>{p}</li>)}</ul>
+          </div>
+          <span className="timeline-number" aria-hidden="true">0{i + 1}</span>
+        </li>)}
       </ol>
     </Section>
   )

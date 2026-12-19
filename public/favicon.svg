@@ -1,1 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#12345A"/><text x="32" y="42" font-family="Arial,sans-serif" font-size="28" font-weight="700" text-anchor="middle" fill="#fff">VM</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path fill="#38B6FF" d="M0 0h48v39l-9 9H0z"/><text x="24" y="31" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="21" fill="#080D1A">VM</text></svg>

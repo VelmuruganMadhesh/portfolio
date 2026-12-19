@@ -1,38 +1,43 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Menu, Moon, Sun, X } from 'lucide-react'
 import { navItems, profile } from '../data/portfolio'
 
 export default function Navbar({ dark, onToggle }: { dark: boolean; onToggle: () => void }) {
   const [open, setOpen] = useState(false)
-  const link = 'rounded-md px-3 py-2 text-sm font-medium text-muted transition-colors hover:text-accent'
+  const [active, setActive] = useState('top')
+  useEffect(() => {
+    const update = () => {
+      let current = 'top'
+      for (const item of navItems) {
+        const el = document.getElementById(item.toLowerCase())
+        if (el && el.getBoundingClientRect().top <= 150) current = item.toLowerCase()
+      }
+      setActive(current)
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    return () => window.removeEventListener('scroll', update)
+  }, [])
+  useEffect(() => {
+    const close = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    window.addEventListener('keydown', close)
+    return () => window.removeEventListener('keydown', close)
+  }, [])
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur">
-      <nav aria-label="Primary" className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
-        <a href="#top" className="flex items-center gap-2.5 font-bold text-ink">
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-brand text-xs text-white">{profile.initials}</span>
-          <span className="hidden sm:inline">{profile.name}</span>
+    <header className="site-header">
+      <nav className="nav-shell" aria-label="Primary">
+        <a href="#top" className="brand" onClick={() => setOpen(false)}>
+          <span className="brand-mark">{profile.initials}<i /></span>
+          <span className="brand-name">VELMURUGAN<span> / DEV LAB</span></span>
         </a>
-        <ul className="hidden items-center gap-1 lg:flex">
-          {navItems.map((n) => (
-            <li key={n}><a className={link} href={`#${n.toLowerCase()}`}>{n}</a></li>
-          ))}
+        <ul className={'nav-links' + (open ? ' open' : '')} id="mobile-menu">
+          {navItems.map((n) => <li key={n}><a href={'#' + n.toLowerCase()} aria-current={active === n.toLowerCase() ? 'location' : undefined} onClick={() => setOpen(false)}>{n}</a></li>)}
         </ul>
-        <div className="flex items-center gap-2">
-          <button onClick={onToggle} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} className="grid h-10 w-10 place-items-center rounded-lg border border-line text-ink hover:border-accent">
-            {dark ? <Sun size={18} /> : <Moon size={18} />}
-          </button>
-          <button onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-menu" aria-label="Toggle menu" className="grid h-10 w-10 place-items-center rounded-lg border border-line text-ink lg:hidden">
-            {open ? <X size={18} /> : <Menu size={18} />}
-          </button>
+        <div className="nav-controls">
+          <button className="icon-button" onClick={onToggle} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}>{dark ? <Sun size={17} /> : <Moon size={17} />}</button>
+          <button className="icon-button menu-toggle" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-menu" aria-label="Toggle menu">{open ? <X size={20} /> : <Menu size={20} />}</button>
         </div>
       </nav>
-      {open && (
-        <ul id="mobile-menu" className="border-t border-line bg-bg px-5 py-3 lg:hidden">
-          {navItems.map((n) => (
-            <li key={n}><a onClick={() => setOpen(false)} className={`${link} block`} href={`#${n.toLowerCase()}`}>{n}</a></li>
-          ))}
-        </ul>
-      )}
     </header>
   )
 }
